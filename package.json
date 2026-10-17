@@ -1,0 +1,60 @@
+{
+  "name": "cadra",
+  "version": "1.0.0",
+  "description": "Cadra CLI - schedule and analyse your social media posts in Cadra from the terminal or an AI agent",
+  "main": "dist/index.js",
+  "bin": {
+    "cadra": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsup --watch",
+    "sync-skill": "cp SKILL.md skills/cadra/SKILL.md",
+    "build": "tsup",
+    "start": "node ./dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "SKILL.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "cadra",
+    "cli",
+    "social-media",
+    "scheduling",
+    "automation",
+    "ai-agent",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "tiktok",
+    "youtube"
+  ],
+  "author": "Daniel Poveda-Sharman (Cadra), based on the Postiz CLI by Nevo David",
+  "license": "AGPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PovedaSharman/cadra-agent.git"
+  },
+  "homepage": "https://cadrasocial.com",
+  "bugs": {
+    "url": "https://github.com/PovedaSharman/cadra-agent/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "@types/yargs": "^17.0.32",
+    "tsup": "^8.5.1",
+    "typescript": "^5.3.3"
+  }
+}

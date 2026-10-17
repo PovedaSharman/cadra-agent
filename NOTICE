@@ -1,0 +1,20 @@
+Cadra CLI
+Copyright (C) 2026 Daniel Poveda-Sharman, trading as Cadra
+
+This program is a modified version of the Postiz CLI
+(https://github.com/gitroomhq/postiz-agent), Copyright (C) 2024 Nevo David,
+licensed under the GNU Affero General Public License version 3 (see LICENSE).
+
+Changes from the original (October 2026):
+- Renamed the package and command to "cadra" and pointed it at the Cadra API
+  (https://app.cadrasocial.com/api) by default.
+- Environment variables renamed to CADRA_API_KEY and CADRA_API_URL.
+- "auth:login" now saves a Cadra API key instead of using the Postiz device
+  login service; credentials are stored in ~/.cadra.
+- Documentation and the AI agent skill rewritten for Cadra.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details. The complete source code is available at
+https://github.com/PovedaSharman/cadra-agent.
