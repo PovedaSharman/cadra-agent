@@ -1,10 +1,10 @@
 {
-  "name": "cadra",
+  "name": "cadra-cli",
   "version": "1.0.0",
   "description": "Cadra CLI - schedule and analyse your social media posts in Cadra from the terminal or an AI agent",
   "main": "dist/index.js",
   "bin": {
-    "cadra": "./dist/index.js"
+    "cadra": "dist/index.js"
   },
   "scripts": {
     "dev": "tsup --watch",
@@ -38,7 +38,7 @@
   "license": "AGPL-3.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/PovedaSharman/cadra-agent.git"
+    "url": "git+https://github.com/PovedaSharman/cadra-agent.git"
   },
   "homepage": "https://cadrasocial.com",
   "bugs": {

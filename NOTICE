@@ -6,7 +6,7 @@ This program is a modified version of the Postiz CLI
 licensed under the GNU Affero General Public License version 3 (see LICENSE).
 
 Changes from the original (October 2026):
-- Renamed the package and command to "cadra" and pointed it at the Cadra API
+- Renamed the package to "cadra-cli" and the command to "cadra" and pointed it at the Cadra API
   (https://app.cadrasocial.com/api) by default.
 - Environment variables renamed to CADRA_API_KEY and CADRA_API_URL.
 - "auth:login" now saves a Cadra API key instead of using the Postiz device

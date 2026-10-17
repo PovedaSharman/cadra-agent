@@ -23,9 +23,9 @@ This adds the `cadra` skill, which teaches your agent how to drive the `cadra` C
 ## Installation
 
 ```bash
-npm install -g cadra
+npm install -g cadra-cli
 # or
-pnpm install -g cadra
+pnpm install -g cadra-cli
 ```
 
 Needs Node.js 18 or newer.

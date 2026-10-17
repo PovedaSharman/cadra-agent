@@ -8,12 +8,12 @@ metadata: {"openclaw":{"emoji":"📅"}}
 ## Install the Cadra CLI if it doesn't exist
 
 ```bash
-npm install -g cadra
+npm install -g cadra-cli
 # or
-pnpm install -g cadra
+pnpm install -g cadra-cli
 ```
 
-npm package: https://www.npmjs.com/package/cadra
+npm package: https://www.npmjs.com/package/cadra-cli
 CLI source: https://github.com/PovedaSharman/cadra-agent
 Website: https://cadrasocial.com
 App: https://app.cadrasocial.com
