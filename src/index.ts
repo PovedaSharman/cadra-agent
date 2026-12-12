@@ -6,6 +6,7 @@ import { getAnalytics, getPostAnalytics } from './commands/analytics';
 import { uploadFile, listMedia } from './commands/upload';
 import { createClipping, listClippings, getClipping } from './commands/clipping';
 import { authLogin, authLogout, authStatus } from './commands/auth';
+import { startMcpServer } from './commands/mcp';
 import type { Argv } from 'yargs';
 
 yargs(hideBin(process.argv))
@@ -508,6 +509,17 @@ yargs(hideBin(process.argv))
     'Show current authentication status',
     {},
     authStatus as any
+  )
+  .command(
+    'mcp',
+    'Run a local MCP server (stdio) so AI apps on this computer can upload local files to Cadra',
+    (yargs: Argv) => {
+      return yargs.example(
+        '$0 mcp',
+        'Start the server (add it to your AI app\'s MCP settings instead of running it by hand)'
+      );
+    },
+    startMcpServer as any
   )
   .demandCommand(1, 'You need at least one command')
   .help()
