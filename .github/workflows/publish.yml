@@ -1,7 +1,9 @@
 name: Publish to npm
 
 # Runs when a GitHub release is published, or by hand from the Actions tab.
-# Needs the NPM_TOKEN repository secret (an npm "Automation" or granular token).
+# Uses npm Trusted Publishing (OIDC): cadra-cli on npmjs.com trusts this
+# workflow (PovedaSharman/cadra-agent, publish.yml), so no NPM_TOKEN secret is
+# needed. Trusted publishing needs npm 11.5.1 or newer, hence the npm update.
 on:
   release:
     types: [published]
@@ -20,8 +22,7 @@ jobs:
         with:
           node-version: 22
           registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
       - run: npm install --no-audit --no-fund
       - run: npm run build
-      - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - run: npm publish --access public
