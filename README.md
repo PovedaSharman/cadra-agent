@@ -317,6 +317,32 @@ Returns an object with `pages` (the total page count) and `results`, a list of f
 
 ---
 
+### Local MCP server (upload local files from an AI app)
+
+Cadra's hosted connector runs in the cloud, so it can't read files on your computer. `cadra mcp` runs a small MCP server on your computer that can. Add it to an AI app that supports local MCP servers (Claude Desktop, Claude Code, Cursor, Codex, Gemini CLI…) next to the Cadra connector, and the AI can create a video, upload it and schedule it without you touching the file.
+
+It adds one tool, `uploadLocalFile`: give it a file path (absolute, relative or `~/...`) and it uploads the file straight from disk to your Cadra media library, then returns the media `{ id, path }` to use when scheduling. The file never passes through the AI conversation. Uploads are limited to 2 GB.
+
+**Setup** (most apps use this JSON shape for MCP servers):
+```json
+{
+  "mcpServers": {
+    "cadra-local": {
+      "command": "npx",
+      "args": ["-y", "cadra-cli", "mcp"],
+      "env": { "CADRA_API_KEY": "your_api_key" }
+    }
+  }
+}
+```
+- Claude Code: `claude mcp add cadra-local -e CADRA_API_KEY=your_api_key -- npx -y cadra-cli mcp`
+- If you've already run `cadra auth:login`, you can leave out `env`: the saved key is used.
+- Your API key is in Cadra under Settings.
+
+**Example prompt:** "Upload ~/Videos/reel-01.mp4 to Cadra and schedule it on Instagram tomorrow at 6pm with a caption about it."
+
+---
+
 ### Clipping
 
 Turn a long YouTube video into short vertical clips with burned-in captions. The best parts are picked automatically and every clip is saved to your media library. Pass integrations to also get a **draft** post per clip on every channel (nothing is scheduled or published).
